@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flavourworld</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@6.16.0/dist/maplibre-gl.css">
+<style>
+  html, body, #map { margin: 0; height: 100%; }
+  body { background: #000; color: #eee; font: 14px system-ui, sans-serif; }
+  #ui { position: absolute; top: 12px; left: 12px; z-index: 1; background: #000b; padding: 10px 12px; border-radius: 8px; }
+  select { font: inherit; margin-left: 4px; }
+  .legend { margin-top: 8px; }
+  .legend i { display: inline-block; width: 12px; height: 12px; margin: 0 4px 0 8px; vertical-align: -1px; }
+  .legend i:first-child { margin-left: 0; }
+  .maplibregl-popup-content { background: #111; color: #eee; }
+  .maplibregl-popup-tip { display: none; }
+  .maplibregl-popup-content { pointer-events: none; }  /* else moving up onto the hover label counts as leaving the country */
+  dialog { background: #111; color: #eee; border: 1px solid #333; border-radius: 8px; max-width: min(420px, 90vw); }
+  dialog::backdrop { background: #0006; }
+  dialog h2 { margin: 0 0 4px; }
+  dialog a { color: #fabe50; }
+  dialog form { text-align: right; margin-top: 12px; }
+</style>
+</head>
+<body>
+<div id="map"></div>
+<div id="ui">
+  <label>Spice / herb<select id="spice"></select></label>
+  <div class="legend">
+    <i style="background:#e66e1e"></i>Used in traditional recipes
+  </div>
+</div>
+<dialog id="modal"><div id="modal-body"></div><form method="dialog"><button>Close</button></form></dialog>
+<script type="module">
+import { Map as MapLibre, Popup } from 'https://cdn.jsdelivr.net/npm/maplibre-gl@6.16.0/dist/maplibre-gl.mjs';
+
+const USED = '#e66e1e';
+const LAND = '#5a5a5a';
+const esc = s => String(s).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
+
+const map = new MapLibre({
+  container: 'map',
+  center: [20, 25],
+  zoom: 1.5,
+  style: {
+    version: 8,
+    projection: { type: 'globe' },
+    sky: { 'atmosphere-blend': ['interpolate', ['linear'], ['zoom'], 0, 1, 5, 1, 7, 0] },
+    sources: { countries: { type: 'geojson', data: { type: 'FeatureCollection', features: [] }, attribution: 'Natural Earth' } },
+    layers: [
+      { id: 'ocean', type: 'background', paint: { 'background-color': '#0d2238' } },
+      { id: 'countries', type: 'fill', source: 'countries', paint: { 'fill-color': LAND } },
+      // Antarctica has no land borders, and its outline would draw a ring where MapLibre's tiles stop at 85°S.
+      { id: 'borders', type: 'line', source: 'countries', filter: ['!=', ['get', 'iso'], 'ATA'],
+        paint: { 'line-color': '#1a1a1a', 'line-width': 0.6 } },
+    ],
+  },
+});
+
+// Fetched here rather than by MapLibre so clicks can zoom to a country's full outline, not its clipped tile.
+const [spices, countries] = await Promise.all([
+  fetch('data/spices.json').then(r => r.json()),
+  fetch('data/countries.geojson').then(r => r.json()),
+  new Promise(r => map.once('load', r)),
+]);
+map.getSource('countries').setData(countries);
+const byIso = new Map(countries.features.map(f => [f.properties.iso, f]));
+
+// Bounds of a country; for ones crossing 180° (Russia, Fiji...) measure longitudes 0..360 instead if that's narrower.
+function bounds(f) {
+  const pts = f.geometry.coordinates.flat(2);
+  const box = lons => [Math.min(...lons), Math.max(...lons)];
+  let [w, e] = box(pts.map(p => p[0]));
+  const [w2, e2] = box(pts.map(p => p[0] < 0 ? p[0] + 360 : p[0]));
+  if (e2 - w2 < e - w) [w, e] = [w2, e2];
+  const lats = pts.map(p => p[1]);
+  return [[w, Math.min(...lats)], [e, Math.max(...lats)]];
+}
+let usage = new Map();
+
+const popup = new Popup({ closeButton: false, closeOnClick: false });
+map.on('mousemove', 'countries', e => {
+  const p = e.features[0].properties, u = usage.get(p.iso);
+  popup.setLngLat(e.lngLat)
+    .setHTML(`<b>${esc(p.name)}</b>` + (u ? `<br><i>${esc(u.map(d => d.dish).join(', '))}</i>` : ''))
+    .addTo(map);
+  map.getCanvas().style.cursor = 'pointer';
+});
+map.on('mouseleave', 'countries', () => { popup.remove(); map.getCanvas().style.cursor = ''; });
+const modal = document.getElementById('modal');
+modal.onclick = e => { if (e.target === modal) modal.close(); };  // click on backdrop closes
+map.on('click', 'countries', e => {
+  const { iso, name } = e.features[0].properties, u = usage.get(iso), spice = select.value.replace(/-/g, ' ');
+  popup.remove();
+  map.fitBounds(bounds(byIso.get(iso)), { padding: 60, maxZoom: 6 });
+  const link = d => `<a href="https://en.wikipedia.org/w/index.php?search=${encodeURIComponent(d)}" target="_blank" rel="noopener">${esc(d)}</a>`;
+  document.getElementById('modal-body').innerHTML = `<h2>${esc(name)}</h2>` + (u
+    ? `Traditional dishes with ${esc(spice)}<ul>${u.map(({ dish, source }) => `<li>${link(dish)}`
+        + (source ? ` <a href="${esc(source)}" target="_blank" rel="noopener"><small>source</small></a>` : '') + '</li>').join('')}</ul>`
+    : `No traditional recipes with ${esc(spice)} recorded.`);
+  modal.showModal();
+});
+
+const select = document.getElementById('spice');
+select.innerHTML = spices.map(s => `<option value="${s}">${s.replace(/-/g, ' ')}</option>`).join('');
+
+async function show(spice) {
+  const tsv = await fetch(`data/${spice}.tsv`).then(r => r.text());
+  usage = new Map();  // iso -> [{ dish, source }]
+  for (const l of tsv.trim().split('\n').slice(1)) {
+    const [iso, dish, source] = l.split('\t');
+    usage.set(iso, [...(usage.get(iso) ?? []), { dish, source }]);
+  }
+  const isos = [...usage.keys()];
+  map.setPaintProperty('countries', 'fill-color', isos.length ? ['match', ['get', 'iso'], isos, USED, LAND] : LAND);
+  select.value = spice;
+  location.hash = spice;
+}
+select.onchange = () => show(select.value);
+show(spices.includes(location.hash.slice(1)) ? location.hash.slice(1) : spices[0]);
+</script>
+</body>
+</html>
