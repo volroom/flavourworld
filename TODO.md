@@ -21,7 +21,5 @@ Give each its own unambiguous name: `fenugreek` / `blue-fenugreek`,
 
 - In `data/blends.tsv`, rename `cardamom` → `green-cardamom` (advieh, baharat, garam masala,
   Japanese curry powder). Berbere's cardamom would be `korarima` if added.
-- Add to the research.sh prompt: "Count only $name itself, not related or similarly named
-  plants (e.g. black cardamom or korarima when researching green cardamom)."
 - Only if results still come back muddled: let research.sh take an optional botanical name
   (e.g. Trigonella caerulea for blue fenugreek) to pin it down.

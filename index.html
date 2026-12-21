@@ -102,9 +102,11 @@ map.on('click', 'countries', e => {
   const { iso, name } = e.features[0].properties, u = usage.get(iso), spice = select.value.replace(/-/g, ' ');
   popup.remove();
   map.fitBounds(bounds(byIso.get(iso)), { padding: 60, maxZoom: 6 });
-  const link = d => `<a href="https://en.wikipedia.org/w/index.php?search=${encodeURIComponent(d)}" target="_blank" rel="noopener">${esc(d)}</a>`;
+  // Link to the researched source; only http(s), so a bad row can't inject a javascript: URL.
+  const link = d => /^https?:\/\//.test(d.source ?? '')
+    ? `<a href="${esc(d.source)}" target="_blank" rel="noopener">${esc(d.dish)}</a>` : esc(d.dish);
   document.getElementById('modal-body').innerHTML = `<h2>${esc(name)}</h2>` + (u
-    ? `Traditional dishes with ${esc(spice)}<ul>${u.map(d => `<li>${link(d.dish)}${esc(via(d))}</li>`).join('')}</ul>`
+    ? `Traditional dishes with ${esc(spice)}<ul>${u.map(d => `<li>${link(d)}${esc(via(d))}</li>`).join('')}</ul>`
     : `No traditional recipes with ${esc(spice)} recorded.`);
   modal.showModal();
 });
@@ -138,8 +140,8 @@ async function show(spice) {
   usage = new Map();  // iso -> [{ dish, via }]
   tsvs.forEach((tsv, i) => {
     for (const l of tsv.trim().split('\n').slice(1)) {
-      const [iso, dish] = l.split('\t'), list = usage.get(iso) ?? [];
-      if (!list.some(d => d.dish.toLowerCase() === dish.toLowerCase())) list.push({ dish, via: i ? files[i] : null });
+      const [iso, dish, source] = l.split('\t'), list = usage.get(iso) ?? [];
+      if (!list.some(d => d.dish.toLowerCase() === dish.toLowerCase())) list.push({ dish, source, via: i ? files[i] : null });
       usage.set(iso, list);
     }
   });

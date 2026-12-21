@@ -18,6 +18,36 @@ jq -e --arg s "$slug" 'index($s)' data/spices.json >/dev/null || cut -f1,2 data/
   echo "Warning: '$slug' is new and not in data/blends.tsv; check the spelling matches any blend that contains it." >&2
 countries=$(jq -r '.features[].properties | "\(.iso)\t\(.name)"' data/countries.geojson)
 
+# keep <columns> <text>: well-formed rows with a known country code (and a URL in column 3); report the rest.
+keep() {
+  awk -F'\t' -v n="$1" 'NR==FNR { ok[$1]; next }
+    NF == n && ($1 in ok) && (n < 3 || $3 ~ /^https?:\/\//) { print; next }
+    NF { print "rejected: " $0 > "/dev/stderr" }' <(jq -r '.features[].properties.iso' data/countries.geojson) <(echo "$2") | sort -u
+}
+
+# Local names, written once so hand fixes survive re-research; delete the file to regenerate.
+names_file="data/$slug-names.tsv"
+if [ ! -f "$names_file" ]; then
+  echo "Finding local names for $name..." >&2
+  names=$(keep 2 "$(claude -p --allowedTools "WebSearch,WebFetch" <<EOF
+For each country below where $name is known in cooking, give what cooks there call it
+in the country's main languages: native script and common Latin transliteration, plus
+regional names. Only names for $name itself, not related or similarly named plants
+(e.g. utskho suneli is blue fenugreek, not fenugreek). If a country has no name of its own
+for $name and uses the local word for a different plant instead, omit that country.
+
+Output ONLY tab-separated rows, no header, no prose, no code fences:
+ISO3<TAB>names, comma-separated
+
+Use exactly these country codes (ISO3<TAB>name):
+$countries
+EOF
+)")
+  [ -n "$names" ] || { echo "No local names found for $name; $file left unchanged." >&2; exit 1; }
+  printf 'iso3\tnames\n%s\n' "$names" > "$names_file"
+  echo "Wrote $(echo "$names" | wc -l) countries' names to $names_file; check them, then rerun if you fix any." >&2
+fi
+
 echo "Researching $name..." >&2
 raw=$(claude -p --allowedTools "WebSearch,WebFetch" <<EOF
 Research where $name is used in TRADITIONAL recipes (home and regional cooking
@@ -30,16 +60,23 @@ continent, and confirm each country with at least one real source.
 Output ONLY tab-separated rows, one row per dish, no header, no prose, no code fences:
 ISO3<TAB>dish name<TAB>source URL for that dish
 Include every well-known traditional dish that uses it (up to ~15 per country).
+The source must be a page about that specific dish (its own Wikipedia article or a
+recipe for it) that you actually opened and that mentions $name. Not a page about a
+whole cuisine or about $name itself, and don't reuse one URL for several dishes.
+Count only $name itself, not related or similarly named plants (e.g. black cardamom
+or korarima when researching green cardamom, or blue fenugreek when researching fenugreek).
+
+Search each country in its own languages, using what cooks there call $name
+(ISO3<TAB>local names). Countries not listed here are unlikely, but include them if
+you find real evidence:
+$(tail -n +2 "$names_file")
 
 Use exactly these country codes (ISO3<TAB>name):
 $countries
 EOF
 )
 
-# Keep only well-formed rows with a known country code; report the rest.
-rows=$(awk -F'\t' 'NR==FNR { ok[$1]; next }
-  NF == 3 && ($1 in ok) { print; next }
-  NF { print "rejected: " $0 > "/dev/stderr" }' <(jq -r '.features[].properties.iso' data/countries.geojson) <(echo "$raw") | sort -u)
+rows=$(keep 3 "$raw")
 
 [ -n "$rows" ] || { echo "No valid rows for $name; $file left unchanged." >&2; exit 1; }
 

@@ -12,6 +12,9 @@ Hover a country for its dishes; click it to zoom in and list its dishes with tha
 - `data/<spice>.tsv`: one row per dish, `iso3  dish  source`; the page groups them by country.
   Countries that aren't listed aren't coloured.
   Edit it by hand or in any spreadsheet.
+- `data/<spice>-names.tsv`: `iso3  names`, what cooks in each country call it; research.sh
+  searches in those languages. Written once like the About box: fix wrong names by hand
+  (e.g. a related plant's name) before re-researching, or delete it to regenerate.
 - `data/spices.json`: the spices in the dropdown.
 - `data/<spice>.json`: the About box: `scientific`, `smell`, `taste`, `grown` (for a blend, how
   it's made) and `wikipedia` (page title, used for the picture). research.sh writes it once,
