@@ -13,6 +13,12 @@ Hover a country for its dishes; click it to zoom in and list its dishes with tha
   Countries that aren't listed aren't coloured.
   Edit it by hand or in any spreadsheet.
 - `data/spices.json`: the spices in the dropdown.
+- `data/<spice>.json`: the About box: `scientific`, `smell`, `taste`, `grown` (for a blend, how
+  it's made) and `wikipedia` (page title, used for the picture). research.sh writes it once,
+  then leaves it alone so hand edits stick; delete it to regenerate.
+- `data/blends.tsv`: `blend  spice`, the core ingredients of each blend (only what nearly every
+  recipe for it includes). A dish using a blend counts for each of those spices, once the blend
+  itself has been researched. Give local variants their own name, e.g. `japanese-curry-powder`.
 - `data/countries.geojson`: borders as the UK recognises them (`iso` = ADM0_A3).
   Rebuild with `./build-borders.sh [tolerance]` (needs GDAL 3.11+); the default gives roughly
   1:50m detail. Countries are simplified together so neighbours still share their borders exactly.
@@ -21,7 +27,7 @@ Hover a country for its dishes; click it to zoom in and list its dishes with tha
 
 ## Refreshing
 
-    ./research.sh tarragon    # research one spice (new or existing) with Claude Code
+    ./research.sh tarragon    # research one spice or blend (new or existing) with Claude Code
     ./research.sh             # re-research every spice
 
 The script drops rows with bad country codes, prints a diff of
