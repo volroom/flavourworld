@@ -97,6 +97,7 @@ List each country where it is traditionally used.
 Omit countries with no meaningful traditional use. Be thorough: check every
 continent, and confirm each country with at least one real source.
 
+When the searches are done, your next message must be the rows themselves, not a note that you will write them.
 Output ONLY tab-separated rows, one row per dish, no header, no prose, no code fences:
 ISO3<TAB>dish name<TAB>source URL for that dish
 Include every well-known traditional dish that uses it (up to ~15 per country).

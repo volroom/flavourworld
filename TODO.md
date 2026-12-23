@@ -9,9 +9,9 @@ Spices:
 - [x] ginger
 - [x] cinnamon (true cinnamon only: cassia does not count)
 - [x] black-pepper
-- [ ] chilli (hot only, not paprika or sweet peppers)
-- [ ] paprika (the ground spice: sweet, smoked or hot)
-- [ ] cloves
+- [x] chilli (hot only, not paprika or sweet peppers)
+- [x] paprika (the ground spice: sweet, smoked or hot)
+- [x] cloves
 - [ ] green-cardamom
 - [ ] nutmeg
 - [ ] saffron

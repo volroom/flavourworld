@@ -32,6 +32,9 @@ def split_names(s):  # 'كمون (kammūn), كركم kurkum, zyur (Kashmiri)': r
     s = re.sub(r"([^\x00-\u024f\u1e00-\u1eff]) (?=['ʿʻ]?[A-Za-zÀ-ɏḀ-ỿ])", r'\1,', s)
     return [n.strip() for n in re.split('[,()]', s) if n.strip()]
 
+GAP = r'(?:\s|<[^>]*>)+'  # garlic cloves are not the spice; "garlic, cloves, cinnamon" is left alone
+GARLIC = re.compile(rf'garlic{GAP}cloves?|garlic[\s,(:–-]*\d[^a-z,]*(?:(?:large|medium|small|fat|big){GAP})?cloves?|cloves?{GAP}(?:of{GAP})?(?:\w+{GAP})?garlic', re.I)
+
 def text(body):
     if body.startswith(b'%PDF'):
         if not shutil.which('pdftotext'): return ''
@@ -40,7 +43,7 @@ def text(body):
     try: s = body.decode(m[1].decode() if m else 'utf-8', 'replace')
     except LookupError: s = body.decode('utf-8', 'replace')
     s = re.sub(r'\\u([0-9a-fA-F]{4})', lambda m: chr(int(m[1], 16)), html.unescape(s))
-    return unicodedata.normalize('NFC', s)
+    return unicodedata.normalize('NFC', GARLIC.sub(' ', s))
 
 def check(row):
     iso, dish, url = row
@@ -59,6 +62,8 @@ if slug == '--test':
     assert hit('tárkony', 'Tárkonyos leves') and hit('estragón', 's estrag&oacute;nom')
     assert hit('椒蒿', '凉拌椒蒿') and hit('حلبة', 'والحلبة') and hit('estragón', r'"estrag\u00f3n"')
     assert not hit('methi', 'something') and not hit('meti', 'meticulous') and hit('meti', 'a meti leaf')
+    for g in '2 cloves garlic', '3 cloves of fresh garlic', '4 garlic cloves', 'garlic (2 large cloves)', '2 cloves <a href="x">garlic</a>': assert not hit('cloves', g), g
+    assert hit('cloves', 'garlic, cloves, cinnamon') and hit('cloves', '6 whole cloves, 2 cloves garlic')
     assert split_names('كمون (kammūn), كركم kurkum, zyur (Kashmiri), nghệ vàng') == ['كمون', 'kammūn', 'كركم', 'kurkum', 'zyur', 'nghệ vàng']
     print('ok'); sys.exit()
 if not os.path.exists(f'data/{slug}.tsv'): sys.exit(f'No data/{slug}.tsv')
