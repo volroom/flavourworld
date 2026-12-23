@@ -18,6 +18,10 @@ jq -e --arg s "$slug" 'index($s)' data/spices.json >/dev/null || cut -f1,2 data/
   echo "Warning: '$slug' is new and not in data/blends.tsv; check the spelling matches any blend that contains it." >&2
 countries=$(jq -r '.features[].properties | "\(.iso)\t\(.name)"' data/countries.geojson)
 
+# ask < prompt: Claude with web search and nothing else. Opening pages and starting subagents used up
+# a whole usage limit on one spice; check.sh checks the links with curl instead.
+ask() { claude -p --tools WebSearch --allowedTools WebSearch --strict-mcp-config; }
+
 # keep <columns> <text>: well-formed rows with a known country code (and a URL in column 3); report the rest.
 keep() {
   awk -F'\t' -v n="$1" 'NR==FNR { ok[$1]; next }
@@ -29,7 +33,7 @@ keep() {
 names_file="data/$slug-names.tsv"
 if [ ! -f "$names_file" ]; then
   echo "Finding local names for $name..." >&2
-  names=$(keep 2 "$(claude -p --allowedTools "WebSearch,WebFetch" <<EOF
+  names=$(keep 2 "$(ask <<EOF
 For each country below where $name is known in cooking, give what cooks there call it
 in the country's main languages: native script and common Latin transliteration, plus
 regional names. Only names for $name itself, not related or similarly named plants
@@ -49,7 +53,7 @@ EOF
 fi
 
 echo "Researching $name..." >&2
-raw=$(claude -p --allowedTools "WebSearch,WebFetch" <<EOF
+raw=$(ask <<EOF
 Research where $name is used in TRADITIONAL recipes (home and regional cooking
 with historical roots, not modern fusion or restaurant trends), country by country.
 
@@ -61,8 +65,8 @@ Output ONLY tab-separated rows, one row per dish, no header, no prose, no code f
 ISO3<TAB>dish name<TAB>source URL for that dish
 Include every well-known traditional dish that uses it (up to ~15 per country).
 The source must be a page about that specific dish (its own Wikipedia article or a
-recipe for it) that you actually opened and that mentions $name. Not a page about a
-whole cuisine or about $name itself, and don't reuse one URL for several dishes.
+recipe for it), with a URL copied exactly from your search results, never from memory
+or guessed. Not a page about a whole cuisine or about $name itself, and don't reuse one URL for several dishes.
 Count only $name itself, not related or similarly named plants (e.g. black cardamom
 or korarima when researching green cardamom, or blue fenugreek when researching fenugreek).
 
@@ -90,7 +94,7 @@ echo "Wrote $(echo "$rows" | wc -l) dishes in $(echo "$rows" | cut -f1 | uniq | 
 info="data/$slug.json"
 if [ ! -f "$info" ]; then
   echo "Writing $name info..." >&2
-  claude -p --allowedTools "WebSearch,WebFetch" <<EOF | sed '/^```/d' > "$info.tmp" || true
+  ask <<EOF | sed '/^```/d' > "$info.tmp" || true
 Write a short reference entry for the seasoning "$name" (a spice, herb or spice blend).
 Output ONLY a JSON object, no prose, no code fences, with these string keys:
   "scientific": botanical name, e.g. "Cuminum cyminum" ("" for a blend)

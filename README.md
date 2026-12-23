@@ -36,3 +36,7 @@ Hover a country for its dishes; click it to zoom in and list its dishes with tha
 The script drops rows with bad country codes, prints a diff of
 country changes against the old file, and adds new spices to the dropdown.
 Check the diff before you trust it.
+
+It only searches; it doesn't open the pages. Check the links afterwards (no Claude usage):
+
+    ./check.sh tarragon > check.tsv    # flags sources that are dead or never mention the spice

@@ -1,16 +1,26 @@
 iso3	dish	source
 AFG	Sabzi-e-gospand (lamb and spinach stew)	https://www.afghancultureunveiled.com/humaira-ghilzai/afghancooking/2010/09/consciousness-raising-afghan-lamb.html
-ARM	Basturma	https://www.saveur.com/story/recipes/basturma
+ARM	Basturma	https://www.iamcook.ru/showrecipe/6384
+ARM	Chaman (chaimen) dip	https://thearmeniankitchen.com/chaimen-dip
+ARM	Chamanichur (fenugreek and water sauce)	https://thearmeniankitchen.com/another-satisfied-customer/amp
+AZE	Bozbash	https://en.wikipedia.org/wiki/Bozbash
+BGD	Kasundi	https://en.wikipedia.org/wiki/Kasundi
 BGD	Labra	https://eathealthy365.com/authentic-bengali-labra/
+BGD	Satkara beef	https://en.wikipedia.org/wiki/Satkara_beef
 BGD	Shukto	https://en.wikipedia.org/wiki/Shukto
+BGD	Soft khichuri	https://en.wikipedia.org/wiki/Soft_Khichuri
 BGR	Bansko sujuk	https://bonapeti.com/n-58948-Sujuk
-CHE	Salzige Zigerchrapfen	https://de.readkong.com/page/salzige-zigerchrapfen-salty-puff-pastry-from-switzerland-4237744
-CHE	Schabziger	https://en.wikipedia.org/wiki/Schabziger
-CHE	Zigerhöräli (Glarner Zigerhörnli)	https://www.helvetickitchen.com/recipes/2015/9/20/zigerhorali
+BGR	Pastarma	https://recepti.gotvach.bg/r-3467-%D0%9F%D0%B0%D1%81%D1%82%D1%8A%D1%80%D0%BC%D0%B0
+CHN	Xiangdou huajuan (香豆花卷, fenugreek-leaf flower rolls)	https://blog.sina.com.cn/s/blog_65adc8600101krtz.html
 CYP	Pastourma (Kıbrıs pastırması, spiced cured sausage)	https://melizskitchen.blogspot.com/2024/02/kbrs-pastrmas-pastrma-cypriot-spiced.html
+DZA	Berkoukes bi za'ter	https://fr.wikipedia.org/wiki/Berkoukes
 EGY	Basterma	https://en.wikipedia.org/wiki/Pastirma
+EGY	Battaw	https://tableya.net/recipes/battaw-with-fenugreek-
 EGY	Beid bel basturma	https://cheznermine.com/2022/05/10/beid-bel-basturma-fried-eggs-over-crispy-basturma-بيض-بالبسطرمة/
+EGY	Eish merahrah	https://en.wikipedia.org/wiki/Eish_merahrah
 EGY	Helba (fenugreek drink)	https://www.inside-egypt.com/health-in-a-cup.html
+EGY	Helba ma'uda (fenugreek and molasses sweet)	https://www.edarabia.com/ar/?p=16577
+EGY	Mufattaqa	https://ar.wikipedia.org/wiki/%D9%85%D9%81%D8%AA%D9%82%D8%A9
 ERI	Hembesha	https://globaltableadventure.com/recipe/eritrean-spiced-bread-hembesha-2/
 ERI	Hilbet	https://en.wikipedia.org/wiki/Hilbet
 ERI	Kulwha	https://www.sbs.com.au/food/recipe/kulwha-eritrean-stir-fry/za85ez00z
@@ -19,6 +29,7 @@ ERI	Tsebhi dorho	https://www.olivemagazine.com/recipes/meat-and-poultry/ethiopia
 ERI	Zigni	https://www.greatbritishchefs.com/recipes/zigni-berbere-recipe
 ETH	Abesh (fenugreek drink)	https://yummyethiopian.blogspot.com/2022/02/fenugreek-abesh-juice.html
 ETH	Abish (Harari fenugreek stew, hulbat marakh)	https://allaboutethio.com/rhabish.html
+ETH	Awaze	https://en.wikipedia.org/wiki/Awaze
 ETH	Doro wat	https://marcussamuelsson.com/recipe/doro-wat
 ETH	Hilbet	https://en.wikipedia.org/wiki/Hilbet
 ETH	Key wat (siga wat)	https://www.food.com/recipe/ethiopian-spicy-beef-stew-key-wat-436458
@@ -38,36 +49,50 @@ FJI	Karela (bitter melon)	https://indofijianrecipes.blogspot.com/2013/03/karela-
 FJI	Lamb curry	https://nzherald.co.nz/eatwell/recipes/fijian-lamb-curry/HHZ3U7MNG4P5KQVXQKDIBXTPMY
 FJI	Prawn curry	https://thatfijitaste.com/spicy-fiji-style-prawn-curry/
 FJI	Urdi dhal	https://thatfijitaste.com/urdi-dhal/
+FRA	Colombo de poulet (Martinique)	https://azmartinique.com/en/all-to-know/recipes/chicken-colombo
+GBR	Mulligatawny	https://en.wikipedia.org/wiki/Mulligatawny
 GRC	Pastourmadopita	https://foodurismo.com/cms/?p=10294
 GRC	Pastourma	https://www.kalofagas.ca/2009/01/27/pastourma-takes-patience-παστουρμά
 GUY	Chicken curry	https://eathealthy365.com/how-to-make-a-guyanese-chicken-curry/
 GUY	Prawn and raw mango curry	https://cookpad.com/eng/recipes/25732003
-IDN	Gulai kambing	https://www.zalora.co.id/blog/lifestyle-and-hobby/home-and-living-recommendation/resep-bumbu-gulai-kambing-nikmat-anti-prengus/
+IDN	Ayam adun (Madura)	https://id.wikipedia.org/wiki/Ayam_Adun
+IDN	Gulai kambing	https://www.orami.co.id/magazine/resep-gulai-kambing
 IDN	Kari kambing Aceh	https://fharangkhang.blogspot.com/2012/12/aceh-recipes-curry-goat.html
 IND	Aloo methi	https://hebbarskitchen.com/aloo-methi-recipe-alu-methi-recipe/
 IND	Avakaya	https://en.wikipedia.org/wiki/Avakaya
 IND	Dosa	https://en.wikipedia.org/wiki/Dosa_(food)
-IND	Idli	https://en.wikipedia.org/wiki/Idli
+IND	Idli	https://www.indianhealthyrecipes.com/soft-idli-recipe-using-idli-rava/
 IND	Kadhi	https://en.wikipedia.org/wiki/Kadhi
+IND	Malabar matthi curry	https://en.wikipedia.org/wiki/Malabar_matthi_curry
 IND	Methi ladoo	https://madhurasrecipe.com/winter-special-methiche-ladoo/
-IND	Methi matar malai	https://www.cookwithmanali.com/methi-matar-malai/
 IND	Methi paratha	https://hebbarskitchen.com/methi-paratha-recipe-methi-ka-paratha/
 IND	Methi thepla	https://en.wikipedia.org/wiki/Thepla
 IND	Muthia	https://en.wikipedia.org/wiki/Muthia
 IND	Puliyodarai	https://hebbarskitchen.com/puliyodharai-recipe-tamarind-rice-recipe/
 IND	Sambar	https://faculty.cc.gatech.edu/~rama/recipes/sambar.html
 IND	Shukto	https://en.wikipedia.org/wiki/Shukto
+IND	Theeyal	https://en.wikipedia.org/wiki/Theeyal
 IND	Undhiyu	https://en.wikipedia.org/wiki/Undhiyu
 IND	Vendhaya kuzhambu	https://www.subbuskitchen.com/vendhaya-kuzhambu-recipe/
+IRN	Abgoosht-e bozbash	https://fa.wikipedia.org/wiki/آبگوشت_بزباش
+IRN	Ab piazak (Shirazi onion soup)	https://fa.wikipedia.org/wiki/آب_پیازک
+IRN	Ash-e shuli	https://fa.wikipedia.org/wiki/آش_شولی
 IRN	Ash reshteh	https://www.thedeliciouscrescent.com/persian-noodle-soup-with-beans-and-herbs/
+IRN	Eshkeneh	https://namnak.com/%D8%A7%D8%B4%DA%A9%D9%86%D9%87.p14639
+IRN	Ghalieh mahi	https://fa.wikipedia.org/wiki/قلیه‌ماهی
+IRN	Ghalieh meygoo	https://fa.wikipedia.org/wiki/خورش_قلیه‌میگو
 IRN	Ghormeh sabzi	https://en.wikipedia.org/wiki/Ghormeh_sabzi
+IRN	Kalehjoosh	https://en.wikipedia.org/wiki/Kalehjoosh
 IRN	Kuku sabzi	https://tasty.co/recipe/kuku-sabzi
+IRN	Sabzi khordan	https://en.wikipedia.org/wiki/Sabzi_khordan
 IRN	Sabzi polo	https://en.wikipedia.org/wiki/Sabzi_polo
 IRQ	Amba	https://en.wikipedia.org/wiki/Amba_(condiment)
+IRQ	Basturma (Kirkuk)	https://www.shafaq.com/ar/مجتـمع/البسطرمة-في-كركوك-نكهة-خاصة-لحرفة-ال-جداد-وطعم-موروث
 ISR	Amba	https://www.myjewishlearning.com/the-nosher/your-new-favorite-israeli-condiment-amba-a-pickled-mango-sauce/
 ISR	Ftout (fatoot)	https://www.myjewishlearning.com/the-nosher/got-leftover-chicken-soup-make-yemenite-ftout/
 ISR	Hilbeh	https://www.myjewishlearning.com/the-nosher/hilbeh-recipe/
-ITA	Pusterer Breatl	https://www.suedtirol.info/en/en/eating-and-drinking/plp-recipe/pdp-recipe.5A83D4DC-F897-48BB-874B-4B94B2439659.pusterer-breatl-little-loaves
+ISR	Jachnun	https://en.wikipedia.org/wiki/Jachnun
+ISR	Kubaneh (served with hilbeh)	https://fr.wikipedia.org/wiki/Kubaneh
 JAM	Curry goat	https://www.cookipedia.co.uk/recipes_wiki/Curry_goat
 JOR	Helbeh (fenugreek semolina cake)	https://yourlebanon.com/recipe/helbeh/
 LBN	Helbeh (fenugreek semolina cake)	https://arabamerica.com/hilbeh-fenugreek-cake-a-popular-levantine-dessert
@@ -78,16 +103,19 @@ LKA	Ala curry (potato curry)	https://www.irishexaminer.com/recipes/recipe-12925.
 LKA	Kiri hodi	https://en.wikipedia.org/wiki/Kiri_hodi
 LKA	Kukul mas curry	https://www.food.com/recipe/sri-lankan-chicken-curry-kukul-mas-curry-268510
 LKA	Malu curry (fish curry)	https://www.sbs.com.au/food/the-cook-up-with-adam-liaw/recipe/sri-lankan-fish-curry/als66dijv
+LKA	Mas ismoru	https://en.wikipedia.org/wiki/Mas_ismoru
 LKA	Parippu (dhal curry)	https://hungrylankan.com/recipes/sri-lankan-red-lentil-curry/
 LKA	Polos curry	https://www.olivemagazine.com/recipes/vegan/kolambas-polos-young-jackfruit-curry/
 LKA	Wattakka kalu pol (pumpkin curry)	https://www.sbs.com.au/food/recipe/pumpkin-curry-wattaka-kalu-pol/l5p4wmtex
 MAR	Bormache	https://tasteofmaroc.com/moroccan-bormache-recipe-meknes-style-rfissa/
 MAR	Rfissa	https://en.wikipedia.org/wiki/Rfissa
+MAR	Smen	https://en.wikipedia.org/wiki/Smen
 MDV	Dhon riha	https://www.sbs.com.au/food/recipe/maldivian-tuna-curry/ley50hil9
 MDV	Mas riha	https://veligandu.com/blog/2024/08/24/mas-riha-maldivian-fish-curry-by-chef-didi-taste-of-maldives-by-veligandu/
 MUS	Fish vindaye	https://expat.com/en/expat-mag/7666-recipe-fish-vindaye.html
 MUS	Gateaux piment curry (cari bari)	https://www.jcookingodyssey.com/mauritian-gateaux-piment-curry/
 MUS	White bean curry	https://www.justapinch.com/recipes/white-bean-curry-recipe-traditional-mauritian.html
+MYS	Asam gumpal	https://ms.wikipedia.org/wiki/Asam_gumpal
 MYS	Asam pedas Melaka	https://ecentral.my/asam-pedas/
 MYS	Bubur lambuk	https://says.com/my/lifestyle/resipi-bubur-lambuk
 MYS	Butir nangka	https://says.com/my/makan/resepi-butir-nangka
@@ -99,23 +127,36 @@ MYS	Kari sotong (nasi kandar squid curry)	https://www.freemalaysiatoday.com/cate
 MYS	Kuah lada kelapa bakar	https://says.com/my/makan/resepi-kuah-lada-kelapa-bakar-dari-melaka
 MYS	Nasi dagang	https://en.wikipedia.org/wiki/Nasi_dagang
 MYS	Nasi lemak berhalba	https://resepitersedap.blogspot.com/2019/10/recipe-nasi-lemak-berhalba-sambal-tumis.html
+MYS	Nasi lemuni	https://en.wikipedia.org/wiki/Nasi_lemuni
+MYS	Putu halba	https://ms.wikipedia.org/wiki/Putu_halba
 NGA	Kunun hulba	https://cookpad.com/eng/recipes/5976201
 NPL	Alu ko achar	https://pikturenama.com/nepali-alu-ko-achar-recipe/
+NPL	Chunla	https://en.wikipedia.org/wiki/Chunla
 NPL	Kaakro ko achar	https://www.sbs.com.au/food/recipe/cucumber-pickle-salad-kaakro-ko-achar/lihxn0k5t
+NPL	Kachilaa	https://en.wikipedia.org/wiki/Kachilaa
 NPL	Kwati	https://shop.ambikajapan.com/blogs/recipe/traditional-nepali-mixed-bean-dal-kwati-simple-recipe
 NPL	Methi kerau	https://nepaliaustralian.com/2013/07/25/methi-kerau/
+NPL	Samay baji	https://en.wikipedia.org/wiki/Samay_baji
 PAK	Achaar gosht	https://eathealthy365.com/authentic-achaar-gosht/
 PAK	Achaar (mixed vegetable pickle)	https://tribune.com.pk/article/27824/my-nanis-achaar-pakistani-styled-vegetable-pickle
 PAK	Aloo methi	https://thecurrymommy.pages.dev/posts/easy-pakistani-style-aloo-methi-stovetop-two-cloves-in-a-pot
+PAK	Fish karahi	https://www.flourandspiceblog.com/fish-kadhaikarahi-or-fish-in-tomato-sauce/
+PAK	Machli ka salan (fish curry)	https://www.food.com/recipe/pakistani-fish-curry-67449
 PAK	Methi gosht	https://pakistanirecipes.pages.dev/recipes/saag/methi-gosht/
+PAK	Sai bhaji	https://en.wikipedia.org/wiki/Sai_bhaji
+PSX	Asabe Zainab	https://en.wikipedia.org/wiki/Asabe_Zainab
 PSX	Hilbeh (fenugreek semolina cake)	https://en.wikipedia.org/wiki/Hilbeh_(dessert)
+SAU	Khamir (southern sorghum bread)	https://ar.wikipedia.org/wiki/خمير_(طعام)
 SDN	Madeeda hilba	https://afrifoodnetwork.com/recipes/madeeda-hilba-sudani-fenugreek-porridge/
 SGP	Fish curry (prata shop)	https://www.womensweekly.com.sg/food/fish-curry-by-springleaf-prata-place
 SGP	Fish head curry	https://biblioasia.nlb.gov.sg/all-sections/video-fish-head-curry/
 SOM	Maraq ari (lamb stew)	https://xawaash.com/recipes/lamb-stew/
+SUR	Kip kerrie (chicken curry)	https://cafetariajasmijn.nl/artikelen/surinaamse-kip-kerrie-marinade/
+SUR	Kip masala	https://foodfromclaudnine.nl/en/masalakip/
+SYR	Sujuk	https://sahtein.substack.com/p/recipe-5-syrian-sujuk-sandwiches
 THA	Kaeng hang le	https://www.sbs.com.au/food/recipes/northern-thai-curry-gaeng-hang-lay
 THA	Kaeng kari (yellow curry)	https://en.wikipedia.org/wiki/Yellow_curry
-THA	Kai kolae	https://www.saveur.com/recipes/kai-kawlae-southern-thai-style-grilled-chicken-recipe
+THA	Kai kolae	https://en.wikipedia.org/wiki/Kolae_(cooking)
 TTO	Curry beef	https://eatahfoodtt.com/recipes/mmhmm/trini-curry-beef/
 TTO	Curry channa and aloo	https://cookingwithria.com/2026/11/big-batch-curry-channa-and-aloo/
 TTO	Curry chataigne	https://www.foodienationtt.com/single-post/how-to-make-curry-chataigne
@@ -126,10 +167,15 @@ TTO	Doubles	https://www.foodienationtt.com/single-post/trinbagonian-doubles-reci
 TTO	Kuchela	https://en.wikipedia.org/wiki/Kuchela_(relish)
 TTO	Mango talkari (masala mango)	https://caribbeanpot.com/mango-talkari-masala-mango-2/
 TTO	Pumpkin talkari	https://foodienationtt.com/single-post/seafood-roti-curry-shrimp-aloo-channa-pumpkin-recipe-by-chef-shaun-foodie-nation
-TUR	Çemen (pastırma çemeni)	https://yemek.com/index%2Ephp/pastirma-cemeni-nasil-yapilir/
+TUN	Bsissa	https://kapitalis.com/tunisie/?p=9393864
+TUR	Çemen	https://yemek.com/tarif/cemen/
 TUR	Pastırma	https://turkishculture.org/culinary-arts/cuisine/pastirma-306.htm
+TUR	Sucuk	https://yemek.com/tarif/ev-yapimi-kolay-sucuk/
+YEM	Asida (with helba)	https://en.wikipedia.org/wiki/Asida
 YEM	Fahsa	https://en.wikipedia.org/wiki/Fahsa
-YEM	Hilbeh (hulba)	https://en.wikipedia.org/wiki/Hilbeh
+YEM	Hilbeh (hulba)	https://en.wikipedia.org/wiki/Hulbah
+YEM	Khamir	https://ar.wikipedia.org/wiki/خمير_(طعام)
+YEM	Maluj	https://en.wikipedia.org/wiki/Maluj
 YEM	Saltah	https://en.wikipedia.org/wiki/Saltah
 ZAF	Durban mutton curry	https://www.dailymaverick.co.za/article/2023-12-13-whats-cooking-today-durban-mutton-curry/
 ZAF	Mango atchar	https://www.jacarandafm.com/lifestyle/food/recipe-how-make-your-own-delicious-atchar/
