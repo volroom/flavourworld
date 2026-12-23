@@ -26,6 +26,9 @@ def pattern(terms):
         alts.append(p)
     return re.compile('|'.join(alts), re.I)
 
+def split_names(s):  # 'كمون (kammūn), zyur (Kashmiri)': bracketed spellings count, language labels (capitalised) don't
+    return re.sub(r'\([A-Z][^)]*\)', '', s).replace('(', ',').replace(')', ',').split(',')
+
 def text(body):
     if body.startswith(b'%PDF'):
         if not shutil.which('pdftotext'): return ''
@@ -39,7 +42,7 @@ def text(body):
 def check(row):
     iso, dish, url = row
     for _ in range(2):  # retry once: one-off failures are common
-        out = subprocess.run(['curl', '-sL', '-m', '20', '-A', 'Mozilla', '-w', r'\n%{http_code}', '--', url],
+        out = subprocess.run(['curl', '-sL', '--compressed', '-m', '20', '-A', 'Mozilla', '-w', r'\n%{http_code}', '--', url],
                              capture_output=True).stdout
         body, _, code = out.rpartition(b'\n')
         code = code.decode()
@@ -53,13 +56,14 @@ if slug == '--test':
     assert hit('tárkony', 'Tárkonyos leves') and hit('estragón', 's estrag&oacute;nom')
     assert hit('椒蒿', '凉拌椒蒿') and hit('حلبة', 'والحلبة') and hit('estragón', r'"estrag\u00f3n"')
     assert not hit('methi', 'something') and not hit('meti', 'meticulous') and hit('meti', 'a meti leaf')
+    assert [n.strip() for n in split_names('كمون (kammūn), zyur (Kashmiri)') if n.strip()] == ['كمون', 'kammūn', 'zyur']
     print('ok'); sys.exit()
 if not os.path.exists(f'data/{slug}.tsv'): sys.exit(f'No data/{slug}.tsv')
 
 def rows(f): return [l.split('\t') for l in open(f, encoding='utf-8').read().splitlines()[1:] if l]
 terms = [slug.replace('-', ' ')]
 if os.path.exists(f'data/{slug}-names.tsv'):
-    terms += [n for _, ns in rows(f'data/{slug}-names.tsv') for n in ns.split(',')]
+    terms += [n for _, ns in rows(f'data/{slug}-names.tsv') for n in split_names(ns)]
 else:
     print(f"No data/{slug}-names.tsv; matching on '{terms[0]}' only.", file=sys.stderr)
 names = pattern(terms)
