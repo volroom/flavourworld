@@ -45,6 +45,8 @@ case $slug in
   cinnamon) note="Cassia does NOT count as cinnamon. Leave out names and dishes that mean cassia: Chinese 桂皮 and
 肉桂, Vietnamese quế, Korean 계피, Indonesian kayu manis (Cinnamomum burmannii). A recipe that just says
 cinnamon, or a language's general word for it (canela, tarçın, dalchini, قرفة), does count." ;;
+  green-cardamom) note="A recipe that just says cardamom, or a language's general word for it (hel, elaichi, kardemumma),
+counts as green cardamom. Black cardamom (badi elaichi, 草果 cao guo, thảo quả) and Ethiopian korarima do NOT count." ;;
   chilli) note="Chilli means HOT chillies: fresh, dried, flaked or ground, including cayenne, gochugaru and ají.
 Paprika (pimentón, Hungarian paprika), bell peppers and other sweet peppers do NOT count, and nor does
 black pepper. Leave out names that mean those; where one word covers several, give the hot chilli form." ;;

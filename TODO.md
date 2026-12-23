@@ -12,7 +12,7 @@ Spices:
 - [x] chilli (hot only, not paprika or sweet peppers)
 - [x] paprika (the ground spice: sweet, smoked or hot)
 - [x] cloves
-- [ ] green-cardamom
+- [x] green-cardamom
 - [ ] nutmeg
 - [ ] saffron
 - [ ] mustard
