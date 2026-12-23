@@ -1,11 +1,72 @@
+# Spices to research
+
+For each: `./research.sh <spice>`, then `./research.sh --more <spice>`, then `./check.sh <spice>`;
+review the flagged rows, commit, tick it off. Most widely used first.
+
+Spices:
+
+- [x] turmeric
+- [x] ginger
+- [ ] cinnamon (true cinnamon only: cassia does not count)
+- [ ] black-pepper
+- [ ] chilli
+- [ ] cloves
+- [ ] green-cardamom
+- [ ] nutmeg
+- [ ] saffron
+- [ ] mustard
+- [ ] sesame
+- [ ] allspice
+- [ ] star-anise
+- [ ] fennel
+- [ ] sumac
+- [ ] nigella
+- [ ] sichuan-pepper
+- [ ] caraway
+- [ ] anise
+- [ ] ajwain
+- [ ] asafoetida
+- [ ] galangal
+- [ ] mace
+- [ ] juniper
+- [ ] vanilla
+
+Herbs:
+
+- [ ] parsley
+- [ ] mint (all kinds)
+- [ ] sweet-basil
+- [ ] thai-basil
+- [ ] holy-basil
+- [ ] dill
+- [ ] oregano
+- [ ] thyme
+- [ ] bay-leaf
+- [ ] rosemary
+- [ ] sage
+- [ ] lemongrass
+- [ ] curry-leaf
+- [ ] chives
+- [ ] makrut-lime-leaf
+- [ ] marjoram
+- [ ] culantro
+- [ ] epazote
+- [ ] shiso
+- [ ] pandan
+- [ ] sorrel
+- [ ] savory (summer and winter)
+- [ ] vietnamese-coriander
+- [ ] lovage
+- [ ] chervil
+- [ ] lemon-verbena
+- [ ] lemon-balm
+
 # Later
 
 ## Similarly named but different spices
 
-Give each its own unambiguous name: `fenugreek` / `blue-fenugreek`,
-`green-cardamom` / `black-cardamom` / `korarima`.
+Give each its own unambiguous name, e.g. `fenugreek` / `blue-fenugreek`. Of the cardamoms, only
+`green-cardamom` is wanted.
 
-- In `data/blends.tsv`, rename `cardamom` → `green-cardamom` (advieh, baharat, garam masala,
-  Japanese curry powder). Berbere's cardamom would be `korarima` if added.
 - Only if results still come back muddled: let research.sh take an optional botanical name
   (e.g. Trigonella caerulea for blue fenugreek) to pin it down.

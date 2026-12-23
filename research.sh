@@ -51,7 +51,8 @@ regional names. Only names for $name itself, not related or similarly named plan
 for $name and uses the local word for a different plant instead, omit that country.
 
 Output ONLY tab-separated rows, no header, no prose, no code fences:
-ISO3<TAB>names, comma-separated
+ISO3<TAB>names, comma-separated, a romanised spelling being a name of its own: كمون, kammūn
+(no brackets, no language labels)
 
 Use exactly these country codes (ISO3<TAB>name):
 $countries

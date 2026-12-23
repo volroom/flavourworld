@@ -1,10 +1,10 @@
 blend	spice
-advieh	cardamom
+advieh	green-cardamom
 advieh	cinnamon
 advieh	cumin
 advieh	rose
 baharat	black-pepper
-baharat	cardamom
+baharat	green-cardamom
 baharat	cinnamon
 baharat	cloves
 baharat	coriander
@@ -14,7 +14,6 @@ berbere	coriander
 berbere	fenugreek
 berbere	garlic
 berbere	ginger
-chinese-five-spice	cinnamon
 chinese-five-spice	cloves
 chinese-five-spice	fennel
 chinese-five-spice	sichuan-pepper
@@ -29,7 +28,7 @@ fines-herbes	chives
 fines-herbes	parsley
 fines-herbes	tarragon
 garam-masala	black-pepper
-garam-masala	cardamom
+garam-masala	green-cardamom
 garam-masala	cinnamon
 garam-masala	cloves
 garam-masala	coriander
@@ -39,7 +38,7 @@ herbes-de-provence	oregano
 herbes-de-provence	rosemary
 herbes-de-provence	savory
 herbes-de-provence	thyme
-japanese-curry-powder	cardamom
+japanese-curry-powder	green-cardamom
 japanese-curry-powder	chilli
 japanese-curry-powder	coriander
 japanese-curry-powder	cumin

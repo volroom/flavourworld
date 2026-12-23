@@ -9,7 +9,8 @@ set -euo pipefail
 cd "$(dirname "$0")"
 exec python3 -I - "$(echo "$*" | tr 'A-Z ' 'a-z-')" <<'PY'
 import collections, html, os, re, shutil, subprocess, sys, unicodedata
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ProcessPoolExecutor
+from multiprocessing import get_context
 
 ALPHA = 'A-Za-zÀ-ɏͰ-Ͽἀ-῿Ѐ-ӿ԰-֏Ⴀ-ჿ'    # Latin, Greek, Cyrillic, Armenian, Georgian
 UNSPACED = '฀-໿ក-៿က-႟぀-ヿ㐀-鿿가-힯'  # Thai, Lao, Khmer, Burmese, CJK: no word breaks to go by
@@ -26,8 +27,10 @@ def pattern(terms):
         alts.append(p)
     return re.compile('|'.join(alts), re.I)
 
-def split_names(s):  # 'كمون (kammūn), zyur (Kashmiri)': bracketed spellings count, language labels (capitalised) don't
-    return re.sub(r'\([A-Z][^)]*\)', '', s).replace('(', ',').replace(')', ',').split(',')
+def split_names(s):  # 'كمون (kammūn), كركم kurkum, zyur (Kashmiri)': romanised spellings count, language labels (capitalised) don't
+    s = re.sub(r'\([A-Z][^)]*\)', '', s)
+    s = re.sub(r"([^\x00-\u024f\u1e00-\u1eff]) (?=['ʿʻ]?[A-Za-zÀ-ɏḀ-ỿ])", r'\1,', s)
+    return [n.strip() for n in re.split('[,()]', s) if n.strip()]
 
 def text(body):
     if body.startswith(b'%PDF'):
@@ -56,7 +59,7 @@ if slug == '--test':
     assert hit('tárkony', 'Tárkonyos leves') and hit('estragón', 's estrag&oacute;nom')
     assert hit('椒蒿', '凉拌椒蒿') and hit('حلبة', 'والحلبة') and hit('estragón', r'"estrag\u00f3n"')
     assert not hit('methi', 'something') and not hit('meti', 'meticulous') and hit('meti', 'a meti leaf')
-    assert [n.strip() for n in split_names('كمون (kammūn), zyur (Kashmiri)') if n.strip()] == ['كمون', 'kammūn', 'zyur']
+    assert split_names('كمون (kammūn), كركم kurkum, zyur (Kashmiri), nghệ vàng') == ['كمون', 'kammūn', 'كركم', 'kurkum', 'zyur', 'nghệ vàng']
     print('ok'); sys.exit()
 if not os.path.exists(f'data/{slug}.tsv'): sys.exit(f'No data/{slug}.tsv')
 
@@ -68,7 +71,8 @@ else:
     print(f"No data/{slug}-names.tsv; matching on '{terms[0]}' only.", file=sys.stderr)
 names = pattern(terms)
 
-with ThreadPoolExecutor(16) as pool: out = sorted(pool.map(check, rows(f'data/{slug}.tsv')))
+# Processes, not threads: matching is slow enough to need several cores. fork, as this script comes from stdin.
+with ProcessPoolExecutor(16, get_context('fork')) as pool: out = sorted(pool.map(check, rows(f'data/{slug}.tsv')))
 print('\n'.join(out))
 for s, n in sorted(collections.Counter(o.split('\t')[0] for o in out).items()): print(f'{n:7} {s}', file=sys.stderr)
 PY
