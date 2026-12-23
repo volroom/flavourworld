@@ -45,6 +45,12 @@ case $slug in
   cinnamon) note="Cassia does NOT count as cinnamon. Leave out names and dishes that mean cassia: Chinese 桂皮 and
 肉桂, Vietnamese quế, Korean 계피, Indonesian kayu manis (Cinnamomum burmannii). A recipe that just says
 cinnamon, or a language's general word for it (canela, tarçın, dalchini, قرفة), does count." ;;
+  chilli) note="Chilli means HOT chillies: fresh, dried, flaked or ground, including cayenne, gochugaru and ají.
+Paprika (pimentón, Hungarian paprika), bell peppers and other sweet peppers do NOT count, and nor does
+black pepper. Leave out names that mean those; where one word covers several, give the hot chilli form." ;;
+  paprika) note="Paprika means the ground dried red pepper, sweet, smoked or hot (pimentón, Hungarian paprika).
+Fresh or whole peppers, chilli powder, cayenne and chilli flakes do NOT count. Where one word also means
+the fresh vegetable (German Paprika, Hungarian paprika), count only dishes that use the ground spice." ;;
 esac
 
 # Local names, written once so hand fixes survive re-research; delete the file to regenerate.
