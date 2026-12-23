@@ -7,7 +7,7 @@ Spices:
 
 - [x] turmeric
 - [x] ginger
-- [ ] cinnamon (true cinnamon only: cassia does not count)
+- [x] cinnamon (true cinnamon only: cassia does not count)
 - [ ] black-pepper
 - [ ] chilli
 - [ ] cloves

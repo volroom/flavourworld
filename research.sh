@@ -39,6 +39,14 @@ keep() {
     NF { print "rejected: " $0 > "/dev/stderr" }' <(jq -r '.features[].properties.iso' data/countries.geojson) <(echo "$2") | sort -u
 }
 
+# Extra rule for names that need one; goes into both prompts below.
+note=
+case $slug in
+  cinnamon) note="Cassia does NOT count as cinnamon. Leave out names and dishes that mean cassia: Chinese 桂皮 and
+肉桂, Vietnamese quế, Korean 계피, Indonesian kayu manis (Cinnamomum burmannii). A recipe that just says
+cinnamon, or a language's general word for it (canela, tarçın, dalchini, قرفة), does count." ;;
+esac
+
 # Local names, written once so hand fixes survive re-research; delete the file to regenerate.
 names_file="data/$slug-names.tsv"
 if [ ! -f "$names_file" ]; then
@@ -49,6 +57,7 @@ in the country's main languages: native script and common Latin transliteration,
 regional names. Only names for $name itself, not related or similarly named plants
 (e.g. utskho suneli is blue fenugreek, not fenugreek). If a country has no name of its own
 for $name and uses the local word for a different plant instead, omit that country.
+$note
 
 Output ONLY tab-separated rows, no header, no prose, no code fences:
 ISO3<TAB>names, comma-separated, a romanised spelling being a name of its own: كمون, kammūn
@@ -91,6 +100,7 @@ or guessed. Not a page about a whole cuisine or about $name itself, and don't re
 Leave a dish out if no search result shows that it uses $name.
 Count only $name itself, not related or similarly named plants (e.g. black cardamom
 or korarima when researching green cardamom, or blue fenugreek when researching fenugreek).
+$note
 
 Search each country in its own languages, using what cooks there call $name
 (ISO3<TAB>local names). Countries not listed here are unlikely, but include them if
