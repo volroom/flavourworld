@@ -1,39 +1,85 @@
 iso3	dish	source
-ARM	kanachi (herb platter)	https://en.wikibooks.org/wiki/Cookbook:Kanachi_(Armenian_Herb_Salad)
-ARM	tarragon lamb shanks	https://en.wikibooks.org/wiki/Cookbook:Kanachi_(Armenian_Herb_Salad)
-ARM	tarkhun soda	https://en.wikibooks.org/wiki/Cookbook:Kanachi_(Armenian_Herb_Salad)
-AUT	Estragonsenf with Würstel	https://derstandard.at/1577836970841/Den-Senf-dazugeben
-AZE	ovdukh	https://en.wikipedia.org/wiki/Azerbaijani_cuisine
-AZE	taxta qovurma	https://en.wikipedia.org/wiki/Azerbaijani_cuisine
-AZE	fresh herb platter with mains	https://en.wikipedia.org/wiki/Azerbaijani_cuisine
-BEL	paling in 't groen	https://en.wikipedia.org/wiki/Paling_in_%27t_groen
-BEL	steak béarnaise	https://en.wikipedia.org/wiki/Paling_in_%27t_groen
-FRA	béarnaise sauce	https://en.wikipedia.org/wiki/Fines_herbes
-FRA	poulet à l'estragon	https://en.wikipedia.org/wiki/Fines_herbes
-FRA	omelette aux fines herbes	https://en.wikipedia.org/wiki/Fines_herbes
-FRA	sauce ravigote	https://en.wikipedia.org/wiki/Fines_herbes
-GBR	tarragon chicken blanquette	https://boroughmarket.org.uk/market-blog/the-herb-guide-tarragon/
-GBR	tarragon vinegar	https://boroughmarket.org.uk/market-blog/the-herb-guide-tarragon/
-GEO	chakapuli	https://georgia.travel/chakapuli
-GEO	tarragon khachapuri	https://georgia.travel/chakapuli
-GEO	tarkhuna (tarragon soda)	https://georgia.travel/chakapuli
-HUN	tárkonyos csirkeraguleves	https://www.danubiushotels.com/budapest-guide/hungarian-recipes-tarragon-lamb-ragout-soup
-HUN	tárkonyos bárányraguleves	https://www.danubiushotels.com/budapest-guide/hungarian-recipes-tarragon-lamb-ragout-soup
-HUN	legényfogó leves	https://www.danubiushotels.com/budapest-guide/hungarian-recipes-tarragon-lamb-ragout-soup
-IRN	sabzi khordan	https://en.wikipedia.org/wiki/Tarragon
-IRN	khiar shoor	https://en.wikipedia.org/wiki/Tarragon
-IRN	torshi	https://en.wikipedia.org/wiki/Tarragon
-ITA	salsa al dragoncello	https://www.greatitalianchefs.com/recipes/salsa-al-dragoncello-recipe
-ITA	bollito in salsa di dragoncello	https://www.greatitalianchefs.com/recipes/salsa-al-dragoncello-recipe
-ITA	pici al dragoncello	https://www.greatitalianchefs.com/recipes/salsa-al-dragoncello-recipe
-RUS	tarragon pickled cucumbers	https://www.food.com/recipe/russian-tarragon-pickles-100593
-RUS	salt-brined tomatoes	https://www.food.com/recipe/russian-tarragon-pickles-100593
-RUS	Tarkhun soda	https://www.food.com/recipe/russian-tarragon-pickles-100593
-SVN	pehtranova potica	https://www.gov.si/en/news/2021-04-22-european-commission-protects-slovenska-potica/
-SVN	pehtranova potica s skuto	https://www.gov.si/en/news/2021-04-22-european-commission-protects-slovenska-potica/
-TUR	tarhun çorbası	https://www.cumhuriyet.com.tr/gurme/anadolu-nun-sifali-lezzeti-tarhun-corbasi-tarifi-2450928
-TUR	tarhunlu börek	https://www.cumhuriyet.com.tr/gurme/anadolu-nun-sifali-lezzeti-tarhun-corbasi-tarifi-2450928
-UKR	pickled cucumbers with tarragon	https://tsn.ua/ru/lady/kukhnya/recepty/hrustyaschie-ogurtsy-s-tarhunom-i-marinovannye-pomidory-s-bazilikom-retsepty-vkusnoy-konservatsii-3148286.html
-UKR	Tarkhun soda	https://tsn.ua/ru/lady/kukhnya/recepty/hrustyaschie-ogurtsy-s-tarhunom-i-marinovannye-pomidory-s-bazilikom-retsepty-vkusnoy-konservatsii-3148286.html
-USA	Green Goddess dressing	https://kqed.org/news/11698960/the-san-francisco-origins-of-green-goddess-dressing
-USA	chicken with tarragon	https://kqed.org/news/11698960/the-san-francisco-origins-of-green-goddess-dressing
+ARM	Ishkhan in wine	https://blog.russianfoods.com/ishkhan-in-wine/
+ARM	Kololik (meatball soup)	https://www.mir-krup.ru/retsepty/sup-s-frikadelkami/sup-s-frikadelkami-kololik/
+ARM	Lamb soup with tarragon	https://eda.ru/recepty/supy/sup-iz-baranini-s-tarhunom-po-armjanski-51387
+ARM	Tarragon eggs in lavash	https://kashevar.com/en/recipes/tarragon-eggs
+AUT	Kärntner Bertramstrudel	https://www.mehlspeiskultur.at/c/bertramstrudel-aus-kaernten
+AZE	Dovğa	https://ovkuse.ru/recipes/13874528
+AZE	Göyərti qutabı	https://www.sbs.com.au/food/recipes/azerbaijani-herb-filled-pancakes-goyarti-gutabi
+BEL	Cornichons au vinaigre	https://provincedeliege.be/sites/default/files/media/7864/Cornichons%20au%20vinaigre.pdf
+BEL	Paling in 't groen	https://dagelijksekost.vrt.be/gerechten/paling-in-het-groen/kookmodus
+BGR	Кисели краставички без варене	https://kakda.org/%D1%85%D1%80%D1%83%D0%BF%D0%BA%D0%B0%D0%B2%D0%B8-%D0%BA%D0%B8%D1%81%D0%B5%D0%BB%D0%B8-%D0%BA%D1%80%D0%B0%D1%81%D1%82%D0%B0%D0%B2%D0%B8%D1%87%D0%BA%D0%B8-%D0%B1%D0%B5%D0%B7-%D0%B2%D0%B0%D1%80/
+CHN	凉拌椒蒿	https://www.sohu.com/a/810198997_121824209
+CHN	椒蒿拌面	https://m.xiachufang.com/recipe/102824910/
+CHN	椒蒿炒土豆丝	https://www.douguo.com/cookbook/1175077.html
+CHN	椒蒿炖鱼 (Xibe tarragon fish stew)	https://www.meipian.cn/5kt4k7zq
+CZE	Nakládané okurky	https://www.denik.cz/hobby/okurky-zavarovani/
+DEU	Aal grün	https://www.kuechengoetter.de/rezepte/download/Aal-gruen-2262.pdf
+DEU	Eingelegte Gurken (Gewürzgurken)	https://www.lecker.de/gurken-einlegen-nach-omas-rezept-81790.html
+DNK	Bearnaisesovs	https://loegismose.dk/opskrifter/nem-hjemmelavet-bearnaise-sauce/
+EST	Marineeritud kurgid	https://majandus.postimees.ee/953820/hoidisteraamatute-autori-monus-marineeritud-kurkide-retsept
+FRA	Cornichons au vinaigre	https://meilleurduchef.com/fr/forum/recettes/1092210079-27766-1
+FRA	Lapin à l'estragon	https://ileauxepices.com/blog/2014/10/10/recette-lapin-a-lestragon-vin-blanc-et-champignons-a-la-creme/wpid5949/
+FRA	Œufs en gelée à l'estragon	https://www.foodnetwork.com/recipes/jellied-eggs-with-tarragon-1960002
+FRA	Omelette aux fines herbes	https://app.ckbk.com/recipe/crai89894f03s001ss002r011/omelette-aux-fines-herbes
+FRA	Poulet à l'estragon	https://aftouch-cuisine.com/recette/poulet-a-l-estragon-par-raymond-oliver-2845.html?lang=en
+FRA	Poulet en gelée à l'estragon	https://www.doitinparis.com/fr/poulet-en-gelee-a-lestragon-15560
+FRA	Sauce béarnaise	https://en.wikipedia.org/wiki/B%C3%A9arnaise_sauce
+FRA	Sauce chasseur	https://dubocalalassiette.fr/blog/sauce-chasseur-grand-chef/
+FRA	Sauce Foyot	https://tastingtable.com/stories/what-sets-foyot-sauce-apart-from-classic-barnaise
+FRA	Sauce gribiche	https://en.wikipedia.org/wiki/Sauce_gribiche
+FRA	Sauce ravigote	https://www.demotivateur.fr/food/voici-la-vraie-recette-de-la-sauce-ravigote-et-avec-quoi-la-servir-36917
+FRA	Sauce tartare	https://www.demotivateur.fr/food/sauce-tartare-13447
+GBR	Roast chicken with tarragon butter	https://greatbritishfoodawards.com/recipes/roast-chicken-with-tarragon-butter
+GBR	Tarragon vinegar	https://foodsofengland.info/tarragonvinegar.html
+GBR	Tartare sauce	https://www.bbcgoodfoodme.com/recipes/tartare-sauce
+GEO	Chakapuli (ჩაქაფული)	https://georgia.travel/ka/ჩაქაფული
+GEO	Cheese, mushroom and tarragon tapamtsvari	https://georgianrecipes.net/2014/08/14/cheese-mushroom-and-tarragon-tapamtsvari/
+GEO	Grilled trout with tarragon	https://www.npr.org/2011/07/19/138515902/grilled-trout-with-tarragon-and-cilantro-walnut-sauce
+GEO	Khachapuri tarkhunit	https://www.saveur.com/khachapuri-tarkhunit-recipe
+GEO	Mushroom chakapuli	https://georgianrecipes.net/2014/06/04/mushroom-chakapuli/
+GEO	Tarkhuna (tarragon drink)	https://en.wikipedia.org/wiki/Tarkhuna_(drink)
+GEO	Tarkhunis ghvezeli (tarragon and egg pastry)	https://georgianrecipes.net/2014/11/01/tarragon-and-egg-flaky-pastry/
+GEO	Tarragon and rice flaky pastry	https://georgianrecipes.net/2013/03/29/tarragon-and-rice-flaky-pastry/
+GEO	Tarragon pie (Kartli)	https://kashevar.com/en/recipes/tarragon-pie-kartli
+HUN	Tárkonyos bárányleves	https://egy.hu/gasztro/tarkonyos-baranyleves-114371
+HUN	Tárkonyos legényfogó leves	https://www.penzcentrum.hu/hellovidek/20211121/tarkonyos-legenyfogo-leves-recept-igy-keszitsd-hogy-igazan-utos-legyen-1161588/amp
+HUN	Tárkonyos raguleves	https://www.penzcentrum.hu/otthon/tejszines-tarkonyos-raguleves-recept-tarkonyos-raguleves-serteshusbol.1106036.html
+HUN	Tárkonyos vadraguleves	https://www.penzcentrum.hu/hellovidek/20220114/titkos-alapanyag-a-matrabol-sokan-nem-ismerik-pedig-zsenialis-leves-keszulhet-belole-1162647
+IRN	Ash-e tarkhun (آش ترخون)	https://www.delgarm.com/cooking/training-of-food/297-broth-and-soup/29893-%D8%A2%D8%B4-%D8%AA%D8%B1%D8%AE%D9%88%D9%86
+IRN	Dolmeh barg-e mo	https://www.kojaro.com/food/191038-dolmeh-barg-recipe/
+IRN	Khiar shoor	https://roozaneh.net/cooking/other-cooking/homemade-pickles/
+IRN	Koofteh Tabrizi	https://basalam.com/blog/koofteh-tabrizi-recipe/
+IRN	Sabzi khordan	https://Www.Wikipedia.org/wiki/Sabzi_khordan
+ITA	Salsa al dragoncello (Siena)	https://www.firenzetoday.it/cucina/ricetta-salsa-dragoncello-senese.html
+LTU	Marinuoti agurkai	https://befa.lt/receptai/mociutes-receptas-marinuoti-agurkai-kurie-islieka-traskus-net-po-metu/
+LVA	Skābēti gurķi	https://www.santa.lv/raksts/ievasreceptes/kraukskigi-skabeti-gurki-14036/
+NLD	Ingelegde augurkjes	https://www.dbnl.org/tekst/scot010heel02_01/scot010heel02_01_0062.php
+NOR	Bearnaisesaus	https://www.matoppskrift.no/oppskrift/bearnaisesaus-3
+ROU	Bertramsuppe (Transylvanian Saxon)	https://schnatterkocht.blogspot.com/2019/02/bertramsuppe.html
+ROU	Bertrum Lawend (Transylvanian Saxon)	https://xn--siebenbrgische-rezepte-ylc.de/bertrum-lawend/
+ROU	Castraveți murați cu tarhon	https://www.retetele-manuelei.ro/conserve/castraveti-murati-ca-la-mama
+ROU	Ciorbă ardelenească de pui cu tarhon	https://www.sezamo.ro/en-RO/chef/3348-ciorba-ardeleneasca-de-pui-cu-tarhon-traditionala-si-cremoasa
+ROU	Ciorbă ardelenească de tarhon cu afumătură	https://alba24.ro/reteta-pentru-masa-de-craciun-cum-se-face-delicioasa-ciorba-ardeleneasca-de-tarhon-cu-afumatura-1013227.html
+ROU	Ciorbă de fasole cu afumătură și tarhon	https://foodsocial.io/?p=93956
+ROU	Ciorbă de miel cu tarhon	https://www.reteteculinare.ro/carte_de_bucate/borsuri-supe-ciorbe/ciorba-de-miel-cu-tarhon
+ROU	Fussuien Lawend met Bertram (Transylvanian Saxon)	https://xn--siebenbrgische-rezepte-ylc.de/fussuien-lawend-met-bertram/
+ROU	Mâncare de pui cu tarhon (Transylvanian Saxon)	https://adevarul.ro/stiri-locale/sibiu/deliciu-minunat-din-bucataria-saseasca-cum-se-1693707.html
+ROU	Tarhon în oțet	https://www.bzi.ro/trebuie-sa-incercati-aceasta-reteta-de-tarhon-in-otet-confera-o-savoare-cu-totul-deosebita-preparatelor-si-regleaza-tranzitul-intestinal-4785017
+RUS	Okroshka	https://www.fontanka.ru/2025/06/10/75571430/
+RUS	Малосольные огурцы	https://vkusvill.ru/media/recipes/bystrye-malosolnye-ogurtsy.html
+RUS	Соленые огурцы с эстрагоном и листьями	https://eda.rambler.ru/recepty/zakuski/solenie-ogurci-s-jestragonom-i-listjami-52488
+RUS	Тархун (homemade tarragon drink)	https://lifehacker.ru/recipe/domashnij-tarxun/
+SRB	Kiseli krastavci sa estragonom	https://www.kurir.rs/zabava/zena/10117854/recept-za-savrsene-kisele-krastavce-sa-estragonom
+SVK	Nakladané kyslé uhorky s kôprom a estragónom	https://www.woman.sk/recepty/recepty-zavaraniny/nakladane-kysle-uhorky/
+SVN	Pehtranova potica	https://svet24.si/kulinarika/dober-tek/recept/pehtranova-potica-2264
+SVN	Pehtranova potica s skuto	https://svet24.si/kulinarika/dober-tek/recept/pehtranova-potica-s-skuto-1136
+SVN	Sirovi štruklji s pehtranom	https://www.jezersek.si/si/files/default/akademija/Recepti/Sirovi%20%C5%A1truklji%20s%20pehtranom.pdf
+SWE	Bearnaisesås	https://www.vinochmatguiden.se/skriv-ut/recept/per-morberg/bearnaisesas
+TUR	Alaca çorba	https://yemek.com/tarif/alaca-corba/
+TUR	Maş çorbası	https://yemek.com/tarif/mas-corbasi/
+TUR	Tarhun çorbası	https://www.konyapedia.com/makale/3513/terhun-tarhun-corbasi
+UKR	Квашені огірки	https://cookorama.com.ua/kvasheni-ogirki/
+USA	Green goddess dressing	https://en.wikipedia.org/wiki/Green_goddess_dressing
+USA	Tarragon (astragon) vinegar	https://app.ckbk.com/recipe/virg40027c15s001r008/tarragon-or-astragon-vinegar
+USA	Tarragon chicken salad	https://www.williams-sonoma.com/m/recipe/tarragon-chicken-salad.amp.html

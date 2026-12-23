@@ -1,37 +1,70 @@
 #!/usr/bin/env bash
 # Check that each source in data/<spice>.tsv loads and mentions the spice, by its English name
-# or any local name in data/<spice>-names.tsv, as whole words (so methi does not match "something").
+# or any local name in data/<spice>-names.tsv. Word endings count (tárkony finds tárkonyos), but
+# a name must start a word (so methi does not match "something"). Reads PDFs if pdftotext exists.
 #   ./check.sh fenugreek > check.tsv    rows: status (ok/NO-MENTION/DEAD), http code, iso3, dish, source
-# NO-MENTION can be a false alarm: pages built by JavaScript, PDFs, bot blocks.
+#   ./check.sh --test                   self-check of the matching rules
+# NO-MENTION can be a false alarm: pages built by JavaScript, bot blocks.
 set -euo pipefail
 cd "$(dirname "$0")"
+exec python3 -I - "$(echo "$*" | tr 'A-Z ' 'a-z-')" <<'PY'
+import collections, html, os, re, shutil, subprocess, sys, unicodedata
+from concurrent.futures import ThreadPoolExecutor
 
-slug=$(echo "$*" | tr 'A-Z ' 'a-z-')
-[ -f "data/$slug.tsv" ] || { echo "No data/$slug.tsv" >&2; exit 1; }
+ALPHA = 'A-Za-zÀ-ɏͰ-Ͽἀ-῿Ѐ-ӿ԰-֏Ⴀ-ჿ'    # Latin, Greek, Cyrillic, Armenian, Georgian
+UNSPACED = '฀-໿ក-៿က-႟぀-ヿ㐀-鿿가-힯'  # Thai, Lao, Khmer, Burmese, CJK: no word breaks to go by
 
-export terms=$(mktemp)
-trap 'rm -f "$terms"' EXIT
-echo "${slug//-/ }" > "$terms"
-if [ -f "data/$slug-names.tsv" ]; then
-  tail -n +2 "data/$slug-names.tsv" | cut -f2 | tr ',' '\n' | sed 's/^ *//; s/ *$//' | grep . >> "$terms" || true
-else
-  echo "No data/$slug-names.tsv; matching on '${slug//-/ }' only." >&2
-fi
+def pattern(terms):
+    alts = []
+    for t in {unicodedata.normalize('NFC', t.strip()) for t in terms} - {''}:
+        p = re.escape(t)
+        if re.match(f'[{ALPHA}]', t):  # very short names (gad, meti) must be the whole word
+            p = f'(?<![{ALPHA}]){p}' + (f'(?![{ALPHA}])' if len(t) <= 4 else '')
+        elif len(t) <= 3 and not re.match(f'[{UNSPACED}]', t):
+            p = rf'(?<!\w){p}(?!\w)'
+        # Otherwise match anywhere: Arabic and Hebrew join "the", "and", "with" onto the word.
+        alts.append(p)
+    return re.compile('|'.join(alts), re.I)
 
-check() {
-  IFS=$'\t' read -r iso dish url <<<"$1"
-  for try in 1 2; do  # retry once: one-off failures are common
-    body=$(curl -sL -m 20 -A Mozilla -w '\n%{http_code}' "$url" 2>/dev/null | tr -d '\0') || true
-    code=${body##*$'\n'}
-    [ "$code" -ge 200 ] 2>/dev/null && [ "$code" -lt 400 ] && break
-  done
-  if ! [ "$code" -ge 200 ] 2>/dev/null || [ "$code" -ge 400 ]; then s=DEAD
-  elif grep -qiwF -f "$terms" <<<"${body%$'\n'*}"; then s=ok
-  else s=NO-MENTION; fi
-  printf '%s\t%s\t%s\t%s\t%s\n' "$s" "$code" "$iso" "$dish" "$url"
-}
-export -f check
+def text(body):
+    if body.startswith(b'%PDF'):
+        if not shutil.which('pdftotext'): return ''
+        body = subprocess.run(['pdftotext', '-', '-'], input=body, capture_output=True).stdout
+    m = re.search(rb'charset=["\']?([\w-]+)', body[:4096])
+    try: s = body.decode(m[1].decode() if m else 'utf-8', 'replace')
+    except LookupError: s = body.decode('utf-8', 'replace')
+    s = re.sub(r'\\u([0-9a-fA-F]{4})', lambda m: chr(int(m[1], 16)), html.unescape(s))
+    return unicodedata.normalize('NFC', s)
 
-out=$(tail -n +2 "data/$slug.tsv" | xargs -P 16 -d '\n' -I{} bash -c 'check "$1"' _ {} | sort)
-echo "$out"
-cut -f1 <<<"$out" | sort | uniq -c >&2
+def check(row):
+    iso, dish, url = row
+    for _ in range(2):  # retry once: one-off failures are common
+        out = subprocess.run(['curl', '-sL', '-m', '20', '-A', 'Mozilla', '-w', r'\n%{http_code}', '--', url],
+                             capture_output=True).stdout
+        body, _, code = out.rpartition(b'\n')
+        code = code.decode()
+        if '200' <= code < '400': break
+    status = 'DEAD' if not '200' <= code < '400' else 'ok' if names.search(text(body)) else 'NO-MENTION'
+    return '\t'.join((status, code, iso, dish, url))
+
+slug = sys.argv[1]
+if slug == '--test':
+    def hit(term, page): return bool(pattern([term]).search(text(page.encode())))
+    assert hit('tárkony', 'Tárkonyos leves') and hit('estragón', 's estrag&oacute;nom')
+    assert hit('椒蒿', '凉拌椒蒿') and hit('حلبة', 'والحلبة') and hit('estragón', r'"estrag\u00f3n"')
+    assert not hit('methi', 'something') and not hit('meti', 'meticulous') and hit('meti', 'a meti leaf')
+    print('ok'); sys.exit()
+if not os.path.exists(f'data/{slug}.tsv'): sys.exit(f'No data/{slug}.tsv')
+
+def rows(f): return [l.split('\t') for l in open(f, encoding='utf-8').read().splitlines()[1:] if l]
+terms = [slug.replace('-', ' ')]
+if os.path.exists(f'data/{slug}-names.tsv'):
+    terms += [n for _, ns in rows(f'data/{slug}-names.tsv') for n in ns.split(',')]
+else:
+    print(f"No data/{slug}-names.tsv; matching on '{terms[0]}' only.", file=sys.stderr)
+names = pattern(terms)
+
+with ThreadPoolExecutor(16) as pool: out = sorted(pool.map(check, rows(f'data/{slug}.tsv')))
+print('\n'.join(out))
+for s, n in sorted(collections.Counter(o.split('\t')[0] for o in out).items()): print(f'{n:7} {s}', file=sys.stderr)
+PY

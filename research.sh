@@ -20,7 +20,11 @@ countries=$(jq -r '.features[].properties | "\(.iso)\t\(.name)"' data/countries.
 
 # ask < prompt: Claude with web search and nothing else. Opening pages and starting subagents used up
 # a whole usage limit on one spice; check.sh checks the links with curl instead.
-ask() { claude -p --tools WebSearch --allowedTools WebSearch --strict-mcp-config; }
+# Sonnet and standard searches keep the cost down.
+ask() {
+  claude -p --model sonnet --tools WebSearch --allowedTools WebSearch --strict-mcp-config \
+    --append-system-prompt 'Always use WebSearch in "standard" mode, never "extended".'
+}
 
 # keep <columns> <text>: well-formed rows with a known country code (and a URL in column 3); report the rest.
 keep() {
@@ -74,6 +78,9 @@ Search each country in its own languages, using what cooks there call $name
 (ISO3<TAB>local names). Countries not listed here are unlikely, but include them if
 you find real evidence:
 $(tail -n +2 "$names_file")
+
+Use at most about 100 searches in total. Spend them on the countries where $name matters
+most and on dishes that still lack a source, not on rechecking ones you have.
 
 Use exactly these country codes (ISO3<TAB>name):
 $countries
