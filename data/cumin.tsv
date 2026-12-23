@@ -10,6 +10,8 @@ ARG	Empanadas salteñas	https://www.cadena3.com/noticia/recetas/empanadas-salten
 ARG	Empanadas tucumanas	https://www.c5n.com/lifestyle/receta-preparar-unas-empanadas-tucumanas-bien-sabrosas-n176190
 ARM	Basturma	https://www.saveur.com/story/recipes/basturma
 ARM	Lahmajoun	https://www.armenianmuseum.org/armenian-recipes/lahmajoun-meat-recipe
+AZE	Küftə bozbaş	https://qebulol.az/kufte-bozbash/
+AZE	Şor qoğalı	https://www.wikipedia.org/wiki/Shorgoghal
 BGD	Beef kala bhuna	https://asianews.network/bangladeshs-chattogram-on-a-plate-beef-kala-bhuna-and-more/
 BGD	Bhuna khichuri	https://en.wikibooks.org/wiki/Cookbook:Bhuna_Khichuri_(Bengali_Rice_and_Lentils)
 BGD	Gorur mangshor bhorta	https://www.saveur.com/recipes/gorur-mangshor-bhorta-spicy-shredded-beef
@@ -85,6 +87,9 @@ IND	Rajma masala	https://www.vegrecipesofindia.com/rajma-masala-recipe/
 IND	Rogan josh	https://www.whiskaffair.com/mutton-rogan-josh-recipe/
 IND	Sambar (sambar powder)	https://www.vegrecipesofindia.com/sambar-powder-recipe-homemade-sambar-powder/
 IRN	Zireh polo	https://www.kojaro.com/food/191413-zireh-polo-recipe/
+IRN	Adas polo	https://www.delgarm.com/news/art-news/391558-%D8%A7%D8%AF%D9%88%DB%8C%D9%87-%D8%B9%D8%AF%D8%B3-%D9%BE%D9%84%D9%88-%DA%86%DB%8C%D8%B3%D8%AA-%D8%B1%D8%A7%D8%B2-%D8%B9%D8%B7%D8%B1-%D9%88-%D8%B7%D8%B9%D9%85-%D8%A8%DB%8C-%D9%86%D8%B8%DB%8C%D8%B1-%D8%B9%D8%AF%D8%B3-%D9%BE%D9%84%D9%88-%D8%B7%D8%B1%D8%B2-%D8%AA%D9%87%DB%8C%D9%87-%D8%A7%D8%AF%D9%88%DB%8C%D9%87-%D9%85%D8%AE%D8%B5%D9%88%D8%B5
+IRN	Kalam polo Shirazi	https://www.digikala.com/mag/cabbage-rice-recipe/
+IRN	Ash-e zireh Kermani	https://www.bartarinha.ir/بخش-%D8%A7%D8%AE%D8%A8%D8%A7%D8%B1-%D8%B1%D9%88%D8%B2-20/1493001-%D8%B7%D8%B1%D8%B2-%D8%AA%D9%87%DB%8C%D9%87-%D8%A2%D8%B4-%D8%B4%D9%88%D8%B1%D8%A8%D8%A7%DB%8C-%D8%B2%DB%8C%D8%B1%D9%87-%DA%A9%D8%B1%D9%85%D8%A7%D9%86-%D8%AE%D9%88%D8%B4%D9%85%D8%B2%D9%87-%D8%A7%D8%B5%DB%8C%D9%84
 IRQ	Kubba	https://www.sbs.com.au/food/recipe/minced-rice-and-meat-patties-kubba/pn4jb89up
 IRQ	Makhlama	https://porcupine-finch-hh3s.squarespace.com/makhlama
 IRQ	Quzi	https://memglobal.org/es/news/mhwow-hosts-recipe-timmen-qouzi/
@@ -100,6 +105,7 @@ KAZ	Манты	https://www.nur.kz/food/recipes/2070204-sochnye-manty-s-myasom-re
 KEN	Beef samosa	https://www.chefspencil.com/kenyan-beef-samosas/
 KEN	Kenyan chicken curry	https://eastleighvoice.co.ke/food/137244/mastering-homemade-chicken-curry-a-beginner-friendly-guide
 KEN	Swahili pilau	https://www.standardmedia.co.ke/amp/food/article/2001466909/easy-recipe-authentic-swahili-pilau
+KGZ	Paloo (Özgön plov)	https://dosbolacademic.github.io/1-Foundation-Recipe-Website/recipes/uzbek-pilav.html
 KHM	Red kroeung curry	https://grantourismotravels.com/cambodian-curry-paste-kroeung/
 KWT	Machboos laham	https://www.food.com/recipe/kuwaiti-machboos-lahem-maa-dakkous-lamb-and-rice-w-tomato-sau-417828
 LBN	Balila	https://sbs.com.au/food/recipe/rustic-hummus-with-cumin-and-pine-nuts-hummus-balila/lrvwtf60w
@@ -177,6 +183,8 @@ SYR	Muhammara	https://www.loveandlemons.com/MUHAMMARA
 TCD	Jarret de boeuf	https://theafrikanstore.com/blogs/recipes/chadian-beef-shank-jarret-de-boeuf
 THA	Khao soi	https://www.cbc.ca/life/food/weeknight-chicken-khao-soi-pailin-chongchitnant-sabai-1.6833348
 THA	Massaman curry	https://th.theasianparent.com/massaman-curry
+TJK	Oshi palav	https://24smi.org/news/382395-gotov-v-kazane-esh-rukami-pravilnyi-tadzhikskii-pl.html
+TKM	Palaw	https://www.remitly.com/blog/lifestyle-culture/nationaldishes-palaw-fascinating-facts-turkmenistan/
 TTO	Curry channa and aloo	https://www.foodienationtt.com/single-post/2019/07/26/how-to-make-curry-channa-aloo
 TTO	Doubles	https://www.trinigourmet.com/trinidad-doubles-recipe
 TTO	Geera pork	https://en.wikipedia.org/wiki/Geera_pork
