@@ -31,6 +31,7 @@ Hover a country for its dishes; click it to zoom in and list its dishes with tha
 ## Refreshing
 
     ./research.sh tarragon    # research one spice or blend (new or existing) with Claude Code
+    ./research.sh --more coriander  # keep what's there and add dishes, for spices used widely
     ./research.sh             # re-research every spice
 
 The script drops rows with bad country codes, prints a diff of

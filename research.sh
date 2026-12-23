@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Research a spice's traditional-recipe distribution with Claude Code and write data/<spice>.tsv.
 #   ./research.sh cumin        research (or re-research) one spice; adds it to the map
+#   ./research.sh --more cumin fill gaps: keep the existing dishes and add new ones, thin countries first
 #   ./research.sh              re-research every spice already on the map
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -10,9 +11,14 @@ if [ $# -eq 0 ]; then
   exit
 fi
 
+more=
+if [ "$1" = --more ]; then more=1; shift; fi
+[ $# -gt 0 ] || { echo "Usage: ./research.sh [--more] <spice>" >&2; exit 1; }
+
 slug=$(echo "$*" | tr 'A-Z ' 'a-z-')
 name=${slug//-/ }
 file="data/$slug.tsv"
+[ ! "$more" ] || [ -f "$file" ] || { echo "No $file to add to; run ./research.sh $slug first." >&2; exit 1; }
 # A name blends.tsv doesn't use won't pick up blend dishes; catch typos like chili/chilli.
 jq -e --arg s "$slug" 'index($s)' data/spices.json >/dev/null || cut -f1,2 data/blends.tsv | tr '\t' '\n' | grep -qx "$slug" ||
   echo "Warning: '$slug' is new and not in data/blends.tsv; check the spelling matches any blend that contains it." >&2
@@ -56,6 +62,16 @@ EOF
   echo "Wrote $(echo "$names" | wc -l) countries' names to $names_file; check them, then rerun if you fix any." >&2
 fi
 
+existing= gaps=
+if [ "$more" ]; then
+  existing=$(tail -n +2 "$file")
+  gaps="We already have the dishes below. Output ONLY NEW rows, never these again, not even under
+another spelling or translation. Search first for countries that have no dishes yet, then
+for those with few dishes for how much their cooking uses $name:
+$(cut -f1,2 <<<"$existing")
+"
+fi
+
 echo "Researching $name..." >&2
 raw=$(ask <<EOF
 Research where $name is used in TRADITIONAL recipes (home and regional cooking
@@ -71,6 +87,7 @@ Include every well-known traditional dish that uses it (up to ~15 per country).
 The source must be a page about that specific dish (its own Wikipedia article or a
 recipe for it), with a URL copied exactly from your search results, never from memory
 or guessed. Not a page about a whole cuisine or about $name itself, and don't reuse one URL for several dishes.
+Leave a dish out if no search result shows that it uses $name.
 Count only $name itself, not related or similarly named plants (e.g. black cardamom
 or korarima when researching green cardamom, or blue fenugreek when researching fenugreek).
 
@@ -79,6 +96,7 @@ Search each country in its own languages, using what cooks there call $name
 you find real evidence:
 $(tail -n +2 "$names_file")
 
+${gaps}
 Use at most about 100 searches in total. Spend them on the countries where $name matters
 most and on dishes that still lack a source, not on rechecking ones you have.
 
@@ -88,6 +106,9 @@ EOF
 )
 
 rows=$(keep 3 "$raw")
+
+# With --more, add to the existing rows; on a repeated country and dish the existing row wins.
+[ -n "$rows" ] && [ "$more" ] && rows=$(printf '%s\n%s\n' "$existing" "$rows" | awk -F'\t' '!seen[tolower($1 FS $2)]++' | sort -u)
 
 [ -n "$rows" ] || { echo "No valid rows for $name; $file left unchanged." >&2; exit 1; }
 
